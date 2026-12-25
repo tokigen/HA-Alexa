@@ -31,8 +31,9 @@ Echo → Alexa → Lambda skill ──HTTPS+HMAC──► bridge proxy ──►
                                                   └──────► HA conversation (Toki)
 ```
 
-- `lambda/` — Alexa-hosted Python skill (ASK SDK). Parses the utterance,
-  signs the request with a shared HMAC secret.
+- `lambda/` — self-hosted AWS Lambda skill (pure Python stdlib, no
+  dependencies to vendor). Parses the utterance, signs the request
+  with a shared HMAC secret.
 - `proxy/` — small Python/FastAPI container:
   - Verifies HMAC-SHA256 signature, timestamp window, and nonce replay
   - **Trigger mode:** forwards only allow-listed webhook names to

@@ -1,2 +1,3 @@
-ask-sdk-core>=1.19,<2
-ask-sdk-model>=1.19,<2
+# No third-party dependencies.
+# The self-hosted Lambda handler uses only the Python standard library,
+# so the deployment package is just lambda_function.py + bridge_client.py.
