@@ -1,0 +1,51 @@
+# Example Home Assistant automations for the bridge.
+#
+# These are snippets to create in the HA Automation editor (or adapt to
+# your config style). Replace every webhook_id with a long, unguessable
+# random value and treat the real IDs as secrets: they are capability
+# URLs for anyone who can reach the proxy endpoint.
+#
+# Generate one with:
+#   python3 -c "import secrets; print(secrets.token_hex(16))"
+#
+# Keep ``local_only: true`` when the proxy calls HA from your LAN (the
+# normal deployment). Only relax it if you understand why your proxy's
+# source address appears non-local to HA.
+
+- id: alexa_bridge_test_ping
+  alias: "Alexa Bridge Test Ping"
+  description: "Harmless first webhook to prove the whole path works."
+  trigger:
+    - platform: webhook
+      webhook_id: replace_with_unguessable_webhook_id
+      local_only: true
+      allowed_methods:
+        - POST
+  action:
+    - action: persistent_notification.create
+      data:
+        title: "Alexa Bridge"
+        message: "Test webhook triggered."
+
+# Optional lights example with parameters.
+# Voice: "Alexa, ask hass webhook to trigger lights with brightness 150"
+# Parameters arrive as trigger.json. Validate/clamp everything before use;
+# never pass trigger.json straight into service data.
+#
+# - id: alexa_bridge_lights
+#   alias: "Alexa Bridge Lights"
+#   trigger:
+#     - platform: webhook
+#       webhook_id: replace_with_unguessable_lights_webhook_id
+#       local_only: true
+#       allowed_methods:
+#         - POST
+#   variables:
+#     brightness_int: "{{ (trigger.json.brightness | default('255') | string | int(255)) }}"
+#     brightness_clamped: "{{ [[brightness_int, 0] | max, 255] | min }}"
+#   action:
+#     - action: light.turn_on
+#       target:
+#         entity_id: light.example
+#       data:
+#         brightness: "{{ brightness_clamped }}"

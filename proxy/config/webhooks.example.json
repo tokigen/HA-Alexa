@@ -1,0 +1,20 @@
+{
+  "webhooks": {
+    "test_ping": {
+      "method": "POST",
+      "path": "/api/webhook/replace_with_an_unguessable_webhook_id",
+      "speech": "Test webhook triggered."
+    },
+    "lights": {
+      "method": "POST",
+      "path": "/api/webhook/replace_with_an_unguessable_lights_webhook_id",
+      "speech": "Lights webhook triggered."
+    }
+  },
+  "toki": {
+    "enabled": true,
+    "agent_id": "conversation.toki_voice",
+    "conversation_id": "alexa-toki",
+    "timeout_seconds": 20
+  }
+}
