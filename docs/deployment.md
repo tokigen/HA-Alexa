@@ -19,7 +19,25 @@ Terminate HTTPS in a reverse proxy on the same host (Caddy or nginx),
 published on 443, forwarding only `/v1/alexa` and `/healthz` to the
 container's loopback port.
 
-## Choosing a host
+## Option A: Home Assistant add-on (single machine)
+
+If your only always-on machine is the HA host itself, run the proxy as
+the **Toki Alexa Bridge add-on** from this repository instead of a
+separate Docker host:
+
+1. Add this custom repository in the App store:
+   `https://github.com/tokigen/HA-Alexa`
+2. Install **Toki Alexa Bridge**, fill its options (`hmac_secret`,
+   `ha_base_url`, `ha_token`, `webhooks_json` — see `proxy/README.md`),
+   and start it.
+3. LAN test: `http://homeassistant.local:18080/healthz` → `{"status":"ok"}`.
+
+The add-on makes no Supervisor/Home Assistant API calls of its own; it
+talks to HA over your LAN URL with the dedicated user's token. Public
+HTTPS access is still required for Lambda (next step) — do not
+port-forward the plain add-on port.
+
+## Choosing a host (standalone Docker)
 
 The proxy is a small Python container. Any always-on Linux host with
 Docker on your LAN works: mini PC, NAS, VM, or a Raspberry Pi 4/5.

@@ -60,10 +60,11 @@ Echo → Alexa → Lambda skill ──HTTPS+HMAC──► bridge proxy ──►
 
 1. **HA side:** create the dedicated user/token and a test webhook
    automation — see [docs/ha-setup.md](docs/ha-setup.md).
-2. **Proxy:** pick an always-on LAN Docker host, copy
-   `proxy/.env.example` → `proxy/.env` and
-   `proxy/config/webhooks.example.json` → `proxy/config/webhooks.json`
-   with real values, then `docker compose up -d --build`. See
+2. **Proxy:** either install the **Home Assistant add-on** from this
+   repo on your HA machine (no extra hardware; see `proxy/README.md`
+   and Option A in [docs/deployment.md](docs/deployment.md)), or run
+   the standalone Docker service on an always-on LAN host using
+   `proxy/.env.example` + `proxy/config/webhooks.example.json`. See
    [docs/deployment.md](docs/deployment.md) for HTTPS exposure.
 3. **Alexa:** create the private custom skill and deploy `lambda/` —
    see [docs/alexa-skill-setup.md](docs/alexa-skill-setup.md).

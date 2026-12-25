@@ -9,9 +9,10 @@ the proxy needs an authenticated HA identity:
    non-admin user, e.g. "Alexa Bridge".
 2. Log in as that user → **Profile → Security → Long-lived access tokens
    → Create token** ("Toki Alexa Bridge proxy").
-3. Put the token **only** in the proxy's `.env` on the proxy host as
-   `HA_TOKEN`. The token is shown once. Never commit it, never paste it
-   into chat/issues.
+3. Put the token **only** in the proxy's configuration: the `ha_token`
+   add-on option (Option A in deployment.md) or `HA_TOKEN` in the proxy
+   host's `.env`. The token is shown once. Never commit it, never paste
+   it into chat/issues.
 
 Test it from the proxy host before involving Alexa (replace the URL):
 

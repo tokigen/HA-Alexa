@@ -1,0 +1,23 @@
+name: "Toki Alexa Bridge"
+version: "1.0.0"
+slug: "toki_alexa_bridge"
+description: "Alexa to Home Assistant bridge proxy (webhooks + Toki conversation)"
+url: "https://github.com/tokigen/HA-Alexa"
+arch:
+  - amd64
+init: true
+startup: services
+ports:
+  "8080/tcp": 18080
+ports_description:
+  "8080/tcp": "Bridge proxy - put an HTTPS reverse proxy in front for public access"
+options:
+  hmac_secret: ""
+  ha_base_url: "http://homeassistant.local:8123"
+  ha_token: ""
+  webhooks_json: "{}"
+schema:
+  hmac_secret: password
+  ha_base_url: url
+  ha_token: password
+  webhooks_json: str
