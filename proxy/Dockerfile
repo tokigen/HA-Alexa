@@ -12,19 +12,16 @@ RUN python3 -m pip install --no-cache-dir -r requirements.txt
 COPY app ./app
 COPY run.sh /run.sh
 
-RUN addgroup -g 10001 bridge \
-    && adduser -D -u 10001 -G bridge bridge \
-    && mkdir -p /app/config \
-    && chown -R bridge:bridge /app \
+RUN mkdir -p /app/config \
     && chmod a+x /run.sh
 
-USER bridge
 EXPOSE 8080
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
     CMD python3 -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3)"
 
-# The HA base image entrypoint is S6; this app runs a single process via
-# run.sh in both add-on (init: true) and standalone Docker modes.
-ENTRYPOINT []
+# Use the HA base image's S6 entrypoint (/init) as-is: it creates
+# /run/s6/container_environment, which run.sh's with-contenv shebang
+# needs. The add-on sets init: false so Docker does not add its own
+# init in front of S6.
 CMD ["/run.sh"]

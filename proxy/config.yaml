@@ -1,11 +1,11 @@
 name: "Toki Alexa Bridge"
-version: "1.0.0"
+version: "1.0.1"
 slug: "toki_alexa_bridge"
 description: "Alexa to Home Assistant bridge proxy (webhooks + Toki conversation)"
 url: "https://github.com/tokigen/HA-Alexa"
 arch:
   - amd64
-init: true
+init: false
 startup: services
 ports:
   "8080/tcp": 18080

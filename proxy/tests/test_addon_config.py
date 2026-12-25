@@ -15,6 +15,8 @@ def test_addon_config_shape():
     config = _load()
     assert config["slug"] == "toki_alexa_bridge"
     assert config["arch"] == ["amd64"]
+    # HA base image entrypoint is S6; Supervisor must not add Docker init.
+    assert config["init"] is False
     assert "8080/tcp" in config["ports"]
 
 

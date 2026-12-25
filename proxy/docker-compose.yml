@@ -12,9 +12,11 @@ services:
     volumes:
       - ./config/webhooks.json:/app/config/webhooks.json:ro
     read_only: true
-    cap_drop:
-      - ALL
+    # Note: no cap_drop here — the HA base image's S6 init needs to set
+    # up /run/s6 at startup. The add-on path (the primary deployment)
+    # is unaffected by this file.
     security_opt:
       - no-new-privileges:true
     tmpfs:
+      - /run
       - /tmp
