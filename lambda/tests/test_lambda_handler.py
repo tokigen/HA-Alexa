@@ -81,6 +81,21 @@ def test_toki_intent_payload(monkeypatch):
     assert seen["text"] == "turn off kitchen lights"
 
 
+def test_toki_intent_routes_without_prefix(monkeypatch):
+    seen = {}
+
+    def fake_post(url, payload, secret, timeout=20.0):
+        seen.update(payload)
+        return {"speech": "It is 5:18 PM."}
+
+    monkeypatch.setattr(lambda_function, "post_json", fake_post)
+    result = lambda_function.lambda_handler(
+        _intent_event("TokiIntent", "what time is it"), None
+    )
+    assert result["response"]["outputSpeech"]["text"] == "It is 5:18 PM."
+    assert seen == {"mode": "toki", "text": "what time is it"}
+
+
 def test_help_and_cancel():
     help_result = lambda_function.lambda_handler(
         _intent_event("AMAZON.HelpIntent"), None

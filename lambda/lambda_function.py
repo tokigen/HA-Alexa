@@ -21,7 +21,7 @@ from __future__ import annotations
 import logging
 import os
 
-from bridge_client import BridgeError, parse_command, post_json
+from bridge_client import BridgeError, ParsedCommand, parse_command, post_json
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
@@ -71,14 +71,20 @@ def _skill_id_matches(event: dict) -> bool:
     return application.get("applicationId") == ALEXA_SKILL_ID
 
 
-def _handle_webhook_query(query: str) -> dict:
+def _handle_webhook_query(query: str, force_toki: bool = False) -> dict:
     if not PROXY_BASE_URL or not BRIDGE_HMAC_SECRET:
         logger.error("Bridge is not configured (missing proxy URL or HMAC secret)")
         return _response(
             "The bridge is not configured yet. Please check the skill settings."
         )
 
-    parsed = parse_command(query)
+    # TokiIntent utterances ("toki {query}") have the literal "toki"
+    # consumed by Alexa, so routing must come from the intent name.
+    parsed = (
+        ParsedCommand(mode="toki", text=query.strip())
+        if force_toki
+        else parse_command(query)
+    )
 
     if parsed.mode == "toki":
         if not parsed.text:
@@ -143,10 +149,19 @@ def lambda_handler(event: dict, context: object = None) -> dict:  # noqa: ARG001
     intent = request.get("intent") or {}
     intent_name = intent.get("name") or ""
 
-    if intent_name == "WebHookIntent" or intent_name == "WebhookIntent":
+    if intent_name in {"WebHookIntent", "WebhookIntent", "TokiIntent"}:
         slots = intent.get("slots") or {}
+        query = ""
         slot = slots.get("query") or {}
-        return _handle_webhook_query(str(slot.get("value") or ""))
+        query = str(slot.get("value") or "")
+        if not query:
+            for candidate in slots.values():
+                if candidate and candidate.get("value"):
+                    query = str(candidate["value"])
+                    break
+        return _handle_webhook_query(
+            query, force_toki=intent_name == "TokiIntent"
+        )
 
     if intent_name == "AMAZON.HelpIntent":
         return _response(

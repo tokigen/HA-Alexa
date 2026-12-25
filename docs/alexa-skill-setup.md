@@ -21,21 +21,31 @@ You create a **private custom skill** (not published) with a
 
 ## Interaction model
 
-1. **Invocation name:** `hass webhook`
+1. **Invocation name:** e.g. `hass webhook` or `hass assistant`
+   (whatever you choose is the spoken skill name thereafter).
 2. Add a custom intent named `WebhookIntent` with slot `query`
-   (type **AMAZON.SearchQuery**).
-3. Add these sample utterances **one at a time** (type, press Enter/+;
-   pasting them as one block fails validation):
+   (type **AMAZON.SearchQuery**) and utterances:
 
    ```
    trigger {query}
    run {query}
    execute {query}
+   ```
+
+3. Add a second custom intent named `TokiIntent` with slot `query`
+   (type **AMAZON.SearchQuery**) and utterances:
+
+   ```
    toki {query}
    ask toki to {query}
    ```
 
-4. **Save Model**, then **Build Skill**. Order does not matter.
+   Routing is by intent because Alexa consumes the literal `toki`
+   from the utterance — the Lambda only receives the slot value.
+   Do not duplicate utterances across the two intents.
+4. Add sample utterances **one at a time** (type, press Enter/+;
+   pasting them as one block fails validation).
+5. **Save Model**, then **Build Skill**. Order does not matter.
 
 Spoken forms (after the invocation name):
 
